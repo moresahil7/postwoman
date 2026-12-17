@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>Postwoman</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="side-top">
+    <button id="new-request">+ New request</button>
+    <button id="new-collection">+ New collection</button>
+  </div>
+  <div id="collections"></div>
+</aside>
+<main>
+  <div class="title"><span id="title"></span><span id="dirty" hidden>● unsaved</span></div>
+  <div class="bar">
+    <select id="method"></select>
+    <input id="url" placeholder="Enter a URL or paste a curl command" spellcheck="false">
+    <button id="send" class="primary">Send</button>
+    <button id="save">Save</button>
+    <button id="save-as">Save as</button>
+  </div>
+  <section class="request">
+    <nav class="tabs" data-group="req">
+      <button data-tab="params" class="active">Params</button>
+      <button data-tab="headers">Headers</button>
+      <button data-tab="auth">Auth</button>
+      <button data-tab="body">Body</button>
+    </nav>
+    <div class="panes">
+      <div data-pane="params"><div id="params"></div></div>
+      <div data-pane="headers" hidden><div id="headers"></div></div>
+      <div data-pane="auth" hidden>
+        <select id="auth-type">
+          <option value="none">No auth</option>
+          <option value="bearer">Bearer token</option>
+          <option value="basic">Basic auth</option>
+        </select>
+        <div id="auth-bearer" class="fields"><input id="token" placeholder="Token" spellcheck="false"></div>
+        <div id="auth-basic" class="fields">
+          <input id="username" placeholder="Username" spellcheck="false">
+          <input id="password" type="password" placeholder="Password">
+        </div>
+      </div>
+      <div data-pane="body" hidden>
+        <select id="body-type">
+          <option value="none">No body</option>
+          <option value="json">JSON</option>
+          <option value="text">Text</option>
+          <option value="form">Form (urlencoded)</option>
+        </select>
+        <textarea id="body-text" spellcheck="false"></textarea>
+        <div id="form"></div>
+      </div>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="follow"> Follow redirects</label>
+      <label><input type="checkbox" id="verify"> Verify TLS</label>
+    </div>
+  </section>
+  <section class="response">
+    <div id="status" class="status">Press Send to see the response</div>
+    <nav class="tabs" data-group="res">
+      <button data-tab="res-body" class="active">Body</button>
+      <button data-tab="res-headers">Headers</button>
+    </nav>
+    <div class="panes">
+      <div data-pane="res-body"><pre id="res-body"></pre></div>
+      <div data-pane="res-headers" hidden><pre id="res-headers"></pre></div>
+    </div>
+  </section>
+</main>
+<dialog id="dialog">
+  <form method="dialog">
+    <h3 id="dialog-title"></h3>
+    <p id="dialog-text"></p>
+    <input id="dialog-name" spellcheck="false">
+    <select id="dialog-collection"></select>
+    <input id="dialog-new-collection" placeholder="New collection name" spellcheck="false">
+    <div class="actions">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="ok" id="dialog-ok" class="primary">OK</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

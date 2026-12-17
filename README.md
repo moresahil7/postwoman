@@ -31,4 +31,3 @@ Python 3, `python3-gi` and `gir1.2-webkit2-4.1` (already present on Ubuntu 26.04
 ```bash
 python3 -m unittest discover
 ```
-# postwoman
